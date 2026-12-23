@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reminder Budgeting</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-row">
+      <div>
+        <h1>Reminder Budgeting</h1>
+        <p id="todayLabel">Admin jadwal & anggaran harian</p>
+      </div>
+      <button id="logoutBtn" class="btn-top hidden" type="button">Ganti Kode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Layar Kunci ADMIN_KEY -->
+    <section id="loginCard" class="card">
+      <h2>Masuk Web Admin</h2>
+      <p class="hint">Masukkan <strong>ADMIN_KEY</strong> yang sama dengan di file <code>.env</code>.</p>
+      <form id="loginForm">
+        <label for="loginKeyInput">ADMIN_KEY</label>
+        <input id="loginKeyInput" type="password" placeholder="Masukkan kode admin" required />
+        <button class="btn btn-primary" type="submit">Buka Dashboard</button>
+      </form>
+      <p id="loginMsg" class="status error"></p>
+    </section>
+
+    <!-- Dashboard Utama -->
+    <div id="appWrap" class="hidden">
+      <section class="card">
+        <label for="dateInput">Pilih Tanggal Rundown</label>
+        <input type="date" id="dateInput" />
+        <div class="chips-label">Tanggal tersimpan di Firestore:</div>
+        <div id="quickDates" class="chips"></div>
+      </section>
+
+      <section class="summary-grid">
+        <div class="stat">
+          <span>Total Masuk</span>
+          <strong id="sumIncome" class="income">Rp 0</strong>
+        </div>
+        <div class="stat">
+          <span>Budget Keluar</span>
+          <strong id="sumExpense" class="expense">Rp 0</strong>
+        </div>
+        <div class="stat">
+          <span>Selisih Bersih</span>
+          <strong id="sumNet">Rp 0</strong>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row-between">
+          <h2 id="selectedLabel">Agenda Harian</h2>
+          <span id="dirtyBadge" class="badge hidden">Belum disimpan</span>
+        </div>
+        <ul id="itemList" class="list"></ul>
+
+        <form id="itemForm" class="subform">
+          <h3 id="formTitle">Tambah Item Baru</h3>
+          <label for="itemTitle">Nama Agenda / Transaksi</label>
+          <input id="itemTitle" type="text" placeholder="Contoh: Beli bensin / Bayar listrik" required />
+
+          <div class="two-col">
+            <div>
+              <label for="itemAmount">Nominal (Rp)</label>
+              <input id="itemAmount" type="number" inputmode="numeric" min="0" step="1" placeholder="35000" required />
+            </div>
+            <div>
+              <label for="itemType">Tipe</label>
+              <select id="itemType">
+                <option value="expense">Pengeluaran (−)</option>
+                <option value="income">Pemasukan (+)</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="itemCategory">Kategori</label>
+          <input id="itemCategory" type="text" placeholder="Makan, Transport, Hutang, Gaji..." />
+
+          <div class="btn-row">
+            <button id="saveItemBtn" class="btn btn-outline" type="submit">Tambahkan ke Daftar</button>
+            <button id="cancelEditBtn" class="btn btn-ghost hidden" type="button">Batal Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <label for="notesInput">Catatan Harian</label>
+        <textarea id="notesInput" rows="3" placeholder="Catatan pengingat untuk tanggal ini..."></textarea>
+
+        <div class="btn-stack">
+          <button id="saveCloudBtn" class="btn btn-primary" type="button">Simpan Perubahan ke Firestore</button>
+          <div class="btn-row">
+            <button id="pdfBtn" class="btn btn-outline" type="button">Unduh PDF</button>
+            <button id="sendBtn" class="btn btn-outline" type="button">Kirim Tes Email</button>
+          </div>
+          <button id="deleteDateBtn" class="btn btn-danger-outline" type="button">Hapus Tanggal Ini dari Firestore</button>
+        </div>
+        <p id="statusMsg" class="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
